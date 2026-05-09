@@ -1,70 +1,26 @@
-# qpl-project (Pursuit Workshop @ LIC)
+# Tetris (QPL Workshop @ LIC)
 
-A full-stack web application starter built for the Pursuit workshop at Queens Public Library (LIC) on May 9, 2026.
+A fully playable, single-file Tetris game built for the Pursuit workshop at Queens Public Library (LIC) on May 9, 2026.
 
 ## 🚀 Overview
 
-This project provides a pre-configured foundation for building full-stack applications with a modern web stack. It includes a Next.js frontend and a TypeScript-powered Express backend, already wired together for seamless development.
+This is a dependency-free Tetris game implemented in HTML, CSS, and Vanilla JavaScript. It is designed to be accessible to everyone, requiring only a web browser to run.
 
-## 🛠️ Tech Stack
+## 🎮 How to Play
 
-- **Frontend:** [Next.js](https://nextjs.org/) (React, TypeScript, Tailwind CSS)
-- **Backend:** [Node.js](https://nodejs.org/) with [Express](https://expressjs.com/) (TypeScript, ESM)
-- **Package Manager:** `npm`
+1.  **Open the game:** Simply double-click the `index.html` file in this folder to open it in your web browser.
+2.  **Controls:**
+    *   **Left Arrow:** Move piece left
+    *   **Right Arrow:** Move piece right
+    *   **Down Arrow:** Move piece down (Soft drop)
+    *   **Up Arrow:** Rotate piece
+3.  **Goal:** Clear lines to score points. The game ends when the pieces reach the top of the board.
 
-## 📂 Project Structure
+## 🛠️ Technical Details
 
-```text
-qpl_event_20260509/
-├── frontend/          # Next.js web application
-├── backend/           # Express.js API server
-└── GEMINI.md          # Internal project guidelines & engineering standards
-```
-
-## 🏁 Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (v20 or higher recommended)
-- `npm`
-
-### 1. Installation
-
-Install dependencies for both the frontend and backend:
-
-```bash
-# Install backend dependencies
-cd backend
-npm install
-
-# Install frontend dependencies
-cd ../frontend
-npm install
-```
-
-### 2. Running the Application
-
-To start the full-stack environment, you'll need two terminal windows:
-
-**Terminal 1: Backend**
-```bash
-cd backend
-npm run dev
-# Server runs on http://localhost:5001
-```
-
-**Terminal 2: Frontend**
-```bash
-cd frontend
-npm run dev
-# App runs on http://localhost:3000
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the live application and its connection status to the backend.
-
-## 📖 Instructions
-
-Detailed engineering standards and workshop-specific goals can be found in [GEMINI.md](./GEMINI.md).
+- **Format:** Single `.html` file containing all code (HTML, CSS, JS).
+- **Engine:** Vanilla JavaScript using the HTML5 Canvas API.
+- **No Installation Required:** Works offline and without any external libraries.
 
 ---
 *Created for Pursuit | Queens Public Library, LIC Branch | 2026-05-09*

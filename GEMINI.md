@@ -1,4 +1,4 @@
-# GEMINI.md - qpl-project (Pursuit Workshop)
+# GEMINI.md - Tetris Game (Pursuit Workshop)
 
 ## 📅 Event Details
 - **Date:** 2026-05-09
@@ -6,30 +6,24 @@
 - **Organization:** Pursuit
 
 ## 🎯 Project Goals
-* [ ] Initialize Next.js frontend with Tailwind CSS.
-* [ ] Set up Express/Node.js backend.
-* [ ] Implement a simple API endpoint and display data on the frontend.
-* [ ] Deploy the prototype.
+* [x] Initialize project structure (Single-file HTML).
+* [ ] Implement core Tetris mechanics (Rotation, Collision, Line Clearing).
+* [ ] Design and apply a cohesive Design System.
+* [ ] Verify game stability and user experience.
 
 ## 💻 Tech Stack
-* **Frontend:** Next.js (TypeScript), Tailwind CSS
-* **Backend:** Node.js, Express
-* **Database:** PostgreSQL (optional/mocked for workshop)
-* **Tools:** `npm`, `git`
+* **Language:** JavaScript (ES6+)
+* **Rendering:** HTML5 Canvas API
+* **Styling:** CSS3 (Internal)
+* **Structure:** HTML5
 
 ## 🛠️ Engineering Standards
-* **Formatting:** Use Prettier for code formatting.
-* **Linting:** Standard ESLint rules for Next.js.
-* **Typing:** Use TypeScript for all components and API routes.
+* **Single File:** All code must reside within `index.html`.
+* **No Dependencies:** Do not use any external frameworks or libraries.
+* **Readability:** Use clear variable names and comments to explain game logic for non-coders.
+* **Performance:** Use `requestAnimationFrame` for the game loop.
 
 ## 📖 Instructions for Participants
-1. Clone the repository.
-2. **Backend Setup:**
-   - `cd backend`
-   - `npm install`
-   - `npm run dev` (Runs on http://localhost:5001)
-3. **Frontend Setup:**
-   - `cd frontend`
-   - `npm install`
-   - `npm run dev` (Runs on http://localhost:3000)
-4. Open http://localhost:3000 to see the application in action.
+1. Open `index.html` in any modern web browser.
+2. Use the arrow keys to control the pieces.
+3. Review the `index.html` source code to see how HTML, CSS, and JS interact.
