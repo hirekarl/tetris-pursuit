@@ -1,6 +1,13 @@
-// src/tetrominoes.js
+/**
+ * @fileoverview Tetromino definitions and color palette for the game.
+ * @module src/tetrominoes
+ */
 
-// Colors for each Tetromino
+/**
+ * Colors for each Tetromino type. 
+ * Index 0 is null (empty space).
+ * @type {Array<string|null>}
+ */
 export const COLORS = [
     null,
     '#00f0f0', // I - Cyan
@@ -12,7 +19,11 @@ export const COLORS = [
     '#f0a000', // L - Orange
 ];
 
-// Shapes for each Tetromino
+/**
+ * Matrix shapes for each Tetromino type.
+ * Index 0 is null.
+ * @type {Array<Array<Array<number>>|null>}
+ */
 export const SHAPES = [
     null,
     [[0, 1, 0, 0], [0, 1, 0, 0], [0, 1, 0, 0], [0, 1, 0, 0]], // I

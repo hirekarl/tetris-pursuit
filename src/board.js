@@ -1,5 +1,14 @@
-// src/board.js
+/**
+ * @fileoverview Core board logic, collision detection, and matrix manipulation.
+ * @module src/board
+ */
 
+/**
+ * Creates an empty matrix filled with zeros.
+ * @param {number} w Width of the matrix (columns).
+ * @param {number} h Height of the matrix (rows).
+ * @returns {Array<Array<number>>} The initialized matrix.
+ */
 export function createMatrix(w, h) {
     const matrix = [];
     while (h--) {
@@ -8,7 +17,16 @@ export function createMatrix(w, h) {
     return matrix;
 }
 
-// Check for collisions
+/**
+ * Checks if a player's piece collides with the arena boundaries or existing blocks.
+ * @param {Array<Array<number>>} arena The game board matrix.
+ * @param {Object} player The player object containing piece matrix and position.
+ * @param {Array<Array<number>>} player.matrix The matrix of the current piece.
+ * @param {Object} player.pos The current position of the piece.
+ * @param {number} player.pos.x The x-coordinate.
+ * @param {number} player.pos.y The y-coordinate.
+ * @returns {boolean} True if a collision occurs, false otherwise.
+ */
 export function collide(arena, player) {
     const [m, o] = [player.matrix, player.pos];
     for (let y = 0; y < m.length; ++y) {
@@ -22,7 +40,15 @@ export function collide(arena, player) {
     return false;
 }
 
-// Merge player piece into the arena
+/**
+ * Merges the player's piece into the arena matrix.
+ * @param {Array<Array<number>>} arena The game board matrix.
+ * @param {Object} player The player object containing piece matrix and position.
+ * @param {Array<Array<number>>} player.matrix The matrix of the current piece.
+ * @param {Object} player.pos The current position of the piece.
+ * @param {number} player.pos.x The x-coordinate.
+ * @param {number} player.pos.y The y-coordinate.
+ */
 export function merge(arena, player) {
     player.matrix.forEach((row, y) => {
         row.forEach((value, x) => {
@@ -33,7 +59,12 @@ export function merge(arena, player) {
     });
 }
 
-// Clear full lines and update score
+/**
+ * Identifies and clears full lines from the arena, shifting remaining lines down.
+ * @param {Array<Array<number>>} arena The game board matrix.
+ * @param {Object} player Reserved for future use/scoring integration.
+ * @returns {number} The score gained from cleared lines.
+ */
 export function arenaSweep(arena, player) {
     let rowCount = 1;
     let score = 0;
@@ -53,7 +84,11 @@ export function arenaSweep(arena, player) {
     return score;
 }
 
-// Rotate piece matrix
+/**
+ * Rotates a matrix in the specified direction.
+ * @param {Array<Array<number>>} matrix The matrix to rotate.
+ * @param {number} dir Rotation direction: positive for clockwise, negative for anti-clockwise.
+ */
 export function rotate(matrix, dir) {
     for (let y = 0; y < matrix.length; ++y) {
         for (let x = 0; x < y; ++x) {
