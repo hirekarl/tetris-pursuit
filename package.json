@@ -1,0 +1,24 @@
+{
+  "name": "qpl_event_20260509",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A fully playable, single-file Tetris game built for the Pursuit workshop at Queens Public Library (LIC) on May 9, 2026.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "format": "prettier --write ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.8.3",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.11",
+    "vite-plugin-singlefile": "^2.3.3",
+    "vitest": "^4.1.5"
+  }
+}

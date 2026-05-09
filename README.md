@@ -4,23 +4,29 @@ A fully playable, single-file Tetris game built for the Pursuit workshop at Quee
 
 ## 🚀 Overview
 
-This is a dependency-free Tetris game implemented in HTML, CSS, and Vanilla JavaScript. It is designed to be accessible to everyone, requiring only a web browser to run.
+This project has been upgraded with a professional development environment. While the source code is modular for better testability and maintenance, the build process still generates a standalone, dependency-free `index.html` file.
+
+## 🏁 Development Workflow
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v20+)
+- `npm`
+
+### Setup
+```bash
+npm install
+```
+
+### Commands
+- **`npm run dev`**: Starts a local development server with hot-module replacement.
+- **`npm run build`**: Compiles the modular source code into a single, portable `dist/index.html` file.
+- **`npm run test`**: Runs the automated unit test suite using Vitest.
+- **`npm run format`**: Automatically formats the code using Prettier.
 
 ## 🎮 How to Play
-
-1.  **Open the game:** Simply double-click the `index.html` file in this folder to open it in your web browser.
-2.  **Controls:**
-    *   **Left Arrow:** Move piece left
-    *   **Right Arrow:** Move piece right
-    *   **Down Arrow:** Move piece down (Soft drop)
-    *   **Up Arrow:** Rotate piece
-3.  **Goal:** Clear lines to score points. The game ends when the pieces reach the top of the board.
-
-## 🛠️ Technical Details
-
-- **Format:** Single `.html` file containing all code (HTML, CSS, JS).
-- **Engine:** Vanilla JavaScript using the HTML5 Canvas API.
-- **No Installation Required:** Works offline and without any external libraries.
+1.  **Build the game:** Run `npm run build`.
+2.  **Open the game:** Double-click the `dist/index.html` file.
+3.  **Controls:** Arrow keys (Left, Right, Down for movement; Up for rotation).
 
 ---
 *Created for Pursuit | Queens Public Library, LIC Branch | 2026-05-09*
