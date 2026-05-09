@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createMatrix, collide, rotate } from '../board.js';
+import { createMatrix, collide, rotate, merge, arenaSweep } from '../board.js';
 
 describe('Tetris Logic', () => {
   it('should create a matrix of correct dimensions', () => {
@@ -37,5 +37,24 @@ describe('Tetris Logic', () => {
       [1, 1],
       [1, 0]
     ]);
+  });
+
+  it('should merge player into arena', () => {
+    const arena = createMatrix(10, 20);
+    const player = {
+      matrix: [[1]],
+      pos: { x: 0, y: 0 }
+    };
+    merge(arena, player);
+    expect(arena[0][0]).toBe(1);
+  });
+
+  it('should clear full lines and return score', () => {
+    const arena = createMatrix(10, 20);
+    // Fill the last row
+    arena[19] = new Array(10).fill(1);
+    const score = arenaSweep(arena, {});
+    expect(score).toBe(10);
+    expect(arena[19][0]).toBe(0); // Row should be cleared (reset to empty top)
   });
 });
