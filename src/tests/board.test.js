@@ -27,7 +27,16 @@ describe('Tetris Logic', () => {
     expect(collide(arena, player)).toBe(true);
   });
 
-  it('should rotate matrix correctly', () => {
+  it('should not detect collision when move is valid', () => {
+    const arena = createMatrix(10, 20);
+    const player = {
+      matrix: [[1, 1], [1, 1]],
+      pos: { x: 0, y: 0 }
+    };
+    expect(collide(arena, player)).toBe(false);
+  });
+
+  it('should rotate matrix correctly (clockwise)', () => {
     const matrix = [
       [1, 0],
       [1, 1]
@@ -39,14 +48,29 @@ describe('Tetris Logic', () => {
     ]);
   });
 
-  it('should merge player into arena', () => {
+  it('should rotate matrix correctly (anti-clockwise)', () => {
+    const matrix = [
+      [1, 0],
+      [1, 1]
+    ];
+    rotate(matrix, -1);
+    expect(matrix).toEqual([
+      [0, 1],
+      [1, 1]
+    ]);
+  });
+
+  it('should merge player into arena with empty spots', () => {
     const arena = createMatrix(10, 20);
     const player = {
-      matrix: [[1]],
+      matrix: [[1, 0], [0, 1]],
       pos: { x: 0, y: 0 }
     };
     merge(arena, player);
     expect(arena[0][0]).toBe(1);
+    expect(arena[0][1]).toBe(0);
+    expect(arena[1][0]).toBe(0);
+    expect(arena[1][1]).toBe(1);
   });
 
   it('should clear full lines and return score', () => {
